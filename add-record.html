@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Record</title>
+
+  <link rel="stylesheet" href="assets/css/common.css" />
+  <link rel="stylesheet" href="assets/css/table.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <img src="assets/images/icons/logo.png" alt="Logo" class="sidebar__logo" />
+        <span class="sidebar__title">Supporter Panel</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a class="navlink" href="dashboard.html">Dashboard</a>
+        <a class="navlink" href="children.html">Children</a>
+        <a class="navlink" href="conversations.html">Conversations</a>
+        <a class="navlink" href="alerts.html">Alerts</a>
+        <a class="navlink" href="appointments.html">Appointments</a>
+        <a class="navlink" href="calendar.html">Calendar</a>
+        <a class="navlink" href="support-chat.html">Inbox</a>
+        <a class="navlink" href="notes.html">Notes</a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="iconbtn" id="sidebarToggle">☰</button>
+        <h1 class="topbar__title">Add Record</h1>
+      </header>
+
+      <main class="content">
+        <section class="card">
+          <div class="card__header">
+            <h2 class="card__title">New Record</h2>
+            <span class="card__hint" id="childLabel">—</span>
+          </div>
+
+          <form id="recordForm" class="form">
+
+            <div class="form-grid">
+              <div class="field">
+                <label class="field__label">Record Type</label>
+                <select class="field__input" id="recordType" required>
+                  <option value="">Select type</option>
+                  <option value="session">Session</option>
+                  <option value="observation">Observation</option>
+                  <option value="incident">Incident</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field__label">Risk Level</label>
+                <select class="field__input" id="recordRisk" required>
+                  <option value="">Select risk</option>
+                  <option value="low">Low</option>
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field__label">Observed Mood</label>
+                <select class="field__input" id="recordMood">
+                  <option value="">—</option>
+                  <option value="stable">Stable</option>
+                  <option value="anxious">Anxious</option>
+                  <option value="sad">Sad</option>
+                  <option value="angry">Angry</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label">Summary</label>
+              <textarea class="field__input" id="recordSummary" rows="3" required
+                placeholder="Brief summary of this session / observation / incident"></textarea>
+            </div>
+
+            <div class="field">
+              <label class="field__label">Details</label>
+              <textarea class="field__input" id="recordDetails" rows="6"
+                placeholder="Detailed description, actions taken, follow-up plans"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn--ghost" id="cancelBtn">Cancel</button>
+              <button type="submit" class="btn">Save Record</button>
+            </div>
+
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/sidebar.js"></script>
+  <script src="assets/js/add-record.js"></script>
+</body>
+</html>

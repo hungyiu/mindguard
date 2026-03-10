@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create account • MindBuddy</title>
+
+  <link rel="stylesheet" href="assets/css/common.css" />
+  <link rel="stylesheet" href="assets/css/landing.css" />
+</head>
+
+<body class="landing">
+  <!-- decorative blobs -->
+  <div class="blob blob--1" aria-hidden="true"></div>
+  <div class="blob blob--2" aria-hidden="true"></div>
+  <div class="blob blob--3" aria-hidden="true"></div>
+
+  <header class="topnav">
+    <div class="topnav__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">MindBuddy</span>
+      </a>
+
+      <nav class="pillnav" aria-label="Primary">
+        <a href="index.html#home" class="pillnav__link">Home</a>
+        <a href="index.html#features" class="pillnav__link">Features</a>
+        <a href="#blog" class="pillnav__link">Blog</a>
+        <a href="index.html#contact" class="pillnav__link">Contact</a>
+      </nav>
+
+      <div class="topnav__actions">
+        <a class="btnlite" href="login.html">Sign in</a>
+        <a class="btnpill" href="index.html">Back ↩</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-top: 26px;">
+    <section class="auth2">
+      <!-- LEFT: Register wizard -->
+      <div class="auth2__card">
+        <div class="auth2__head">
+          <div class="eyebrow" style="margin-bottom: 10px;">
+            <span class="dot"></span>
+            Supporter Registration
+          </div>
+
+          <h1 class="auth2__title">
+            Create your <span class="word word--purple">account</span>
+          </h1>
+        </div>
+
+        <!-- Stepper  -->
+        <div class="stepper" aria-label="Registration steps">
+          <div class="stepper__item is-active" data-step-dot="1">
+            <div class="stepper__dot">1</div>
+            <div class="stepper__label">Account</div>
+          </div>
+          <div class="stepper__line"></div>
+          <div class="stepper__item" data-step-dot="2">
+            <div class="stepper__dot">2</div>
+            <div class="stepper__label">Profile</div>
+          </div>
+          <div class="stepper__line"></div>
+          <div class="stepper__item" data-step-dot="3">
+            <div class="stepper__dot">3</div>
+            <div class="stepper__label">Done</div>
+          </div>
+        </div>
+
+        <!-- Step 1 -->
+        <section class="formstep is-active" id="step1" aria-labelledby="step1Title">
+          <h2 class="formstep__title" id="step1Title">Step 1: Account details</h2>
+
+          <div class="rolepills" role="tablist" aria-label="Supporter role">
+            <button class="rolepill is-active" type="button" data-role="therapist" aria-selected="true">Therapist</button>
+            <button class="rolepill" type="button" data-role="parent" aria-selected="false">Parent</button>
+            <button class="rolepill" type="button" data-role="guardian" aria-selected="false">Guardian</button>
+          </div>
+
+          <form class="auth2__form" id="formStep1" novalidate>
+            <input type="hidden" id="roleInput" value="therapist" />
+
+            <div class="frow">
+              <label class="flabel" for="regEmail">Email</label>
+              <input class="finput" id="regEmail" type="email" placeholder="you@email.com" autocomplete="email" required />
+              <div class="ferror" id="emailErr" hidden>Please enter a valid email.</div>
+            </div>
+
+            <div class="frow">
+              <label class="flabel" for="regPassword">Password</label>
+              <div class="pwrow">
+                <input class="finput" id="regPassword" type="password" placeholder="At least 6 characters" autocomplete="new-password" required />
+                <button class="pwbtn" id="togglePw1" type="button" aria-label="Toggle password visibility">
+                <img
+                    src="assets/images/icons/view.png"
+                    alt="Show password"
+                    class="pwicon"
+                    data-state="hidden"
+                />
+                </button>
+              </div>
+              <div class="ferror" id="pwErr" hidden>Password must be at least 6 characters.</div>
+            </div>
+
+            <div class="frow">
+              <label class="flabel" for="regPassword2">Confirm password</label>
+              <div class="pwrow">
+                <input class="finput" id="regPassword2" type="password" placeholder="Re-type password" autocomplete="new-password" required />
+                <button class="pwbtn" id="togglePw2" type="button" aria-label="Toggle password visibility">
+                <img
+                    src="assets/images/icons/view.png"
+                    alt="Show password"
+                    class="pwicon"
+                    data-state="hidden"
+                />
+                </button>
+              </div>
+              <div class="ferror" id="pw2Err" hidden>Passwords do not match.</div>
+            </div>
+
+            <div class="auth2__row">
+              <label class="ck">
+                <input type="checkbox" id="agree" />
+                <span>I agree the terms of contract.</span>
+              </label>
+              <a class="linklite" href="login.html">Already have an account?</a>
+            </div>
+
+            <div class="formnav">
+              <button class="btnpill btnpill--big" type="submit">
+                Next <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Step 2 -->
+        <section class="formstep" id="step2" aria-labelledby="step2Title">
+          <h2 class="formstep__title" id="step2Title">Step 2: Supporter profile</h2>
+
+          <form class="auth2__form" id="formStep2" novalidate>
+            <div class="frow">
+              <label class="flabel" for="fullName">Full name</label>
+              <input class="finput" id="fullName" type="text" placeholder="e.g., Alex Wong" required />
+              <div class="ferror" id="nameErr" hidden>Please enter your name.</div>
+            </div>
+
+            <div class="frow">
+              <label class="flabel" for="phone">Phone</label>
+              <input class="finput" id="phone" type="tel" placeholder="e.g., 9123 4567" />
+              <div class="fineprint">Optional (no OTP in static prototype).</div>
+            </div>
+
+            <!-- Therapist-only fields -->
+            <div class="frow" id="clinicRow">
+              <label class="flabel" for="clinic">Clinic / Organization</label>
+              <input class="finput" id="clinic" type="text" placeholder="e.g., ABC Counselling Centre" />
+            </div>
+
+            <!-- Parent / Guardian -->
+            <div class="frow" id="childAliasRow" hidden>
+            <label class="flabel" for="childAlias">Child nickname (optional)</label>
+            <input class="finput" id="childAlias" type="text" placeholder="e.g., Alex" />
+            </div>
+
+            
+
+            <div class="frow">
+              <label class="flabel" for="purpose">Purpose (optional)</label>
+              <textarea class="finput" id="purpose" rows="3" placeholder="e.g., Supporting child weekly therapy sessions..."></textarea>
+            </div>
+
+            <div class="formnav">
+              <button class="btnghost" type="button" id="backBtn">Back</button>
+              <button class="btnpill btnpill--big" type="submit">Create account ↗</button>
+            </div>
+
+            <div class="fineprint">
+              We will save your demo account locally and sign you in automatically.
+            </div>
+          </form>
+        </section>
+
+        <!-- Step 3 -->
+        <section class="formstep" id="step3" aria-labelledby="step3Title">
+          <h2 class="formstep__title" id="step3Title">Registration completed</h2>
+
+          <div class="successbox">
+            <div class="successbox__icon">✓</div>
+            <h3 class="successbox__title">Account created!</h3>
+            <p class="successbox__text">
+              You can now access the supporter dashboard.
+            </p>
+
+            <div class="successbox__actions">
+              <a class="btnpill btnpill--big" href="login.html">Go to Sign In ↗</a>
+              <a class="btnghost" href="index.html">Back to Home</a>
+            </div>
+
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT: Info panel -->
+      <aside class="auth2__side">
+        <div class="sidecard">
+          <div class="sidebadge">Supporter roles</div>
+
+          <ul class="sidelist" style="margin-top: 12px;">
+            <li>
+              <span class="sicon">
+                <img class="ico ico--sm" src="assets/images/icons/like.png" alt="Support">
+              </span>
+              <strong>Therapist:</strong> clinical notes, trends review, escalation support
+            </li>
+            <li>
+              <span class="sicon">
+                <img class="ico ico--sm" src="assets/images/icons/happy.png" alt="Parent">
+              </span>
+              <strong>Parent:</strong> daily wellbeing check-ins, conversation review
+            </li>
+            <li>
+              <span class="sicon">
+                <img class="ico ico--sm" src="assets/images/icons/folder.png" alt="Guardian">
+              </span>
+              <strong>Guardian:</strong> caregiver monitoring, record keeping
+            </li>
+          </ul>
+
+          
+
+          <div class="sideactions">
+            <a class="btnghost" href="login.html">Already have an account</a>
+            <a class="btnpill" href="index.html#features">See features ↗</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="assets/js/register.js"></script>
+</body>
+</html>

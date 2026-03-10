@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Chatbot for Children’s Mental Health</title>
+
+  <!-- Keep your existing common styles if you want -->
+  <link rel="stylesheet" href="assets/css/common.css" />
+  <link rel="stylesheet" href="assets/css/landing.css" />
+</head>
+
+<body class="landing">
+  <!-- Decorative blobs -->
+  <div class="blob blob--1" aria-hidden="true"></div>
+  <div class="blob blob--2" aria-hidden="true"></div>
+  <div class="blob blob--3" aria-hidden="true"></div>
+
+  <!-- Top Nav -->
+  <header class="topnav">
+    <div class="topnav__inner">
+      <a class="brand" href="#">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">MindBuddy</span>
+      </a>
+
+      <nav class="pillnav" id="pillnav">
+        <a href="#home" class="pillnav__link is-active">Home</a>
+        <a href="#features" class="pillnav__link">Features</a>
+        <a href="#blog" class="pillnav__link">Blog</a>
+        <a href="#contact" class="pillnav__link">Contact</a>
+      </nav>
+
+      <div class="topnav__actions">
+        <a class="btnlite" href="login.html">Sign in</a>
+        <a class="btnpill" href="register.html">Get started <span aria-hidden="true">↗</span></a>
+        <button class="iconbtn2" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <!-- mobile nav -->
+    <div class="mnav" id="mnav" hidden>
+      <a href="#home" class="mnav__link">Home</a>
+      <a href="#features" class="mnav__link">Features</a>
+      <a href="#blog" class="mnav__link">Blog</a>
+      <a href="#contact" class="mnav__link">Contact</a>
+      <div class="mnav__cta">
+        <a class="btnlite" href="login.html">Sign in</a>
+        <a class="btnpill" href="register.html">Get started ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__left">
+        <div class="eyebrow">
+          <span class="dot"></span>
+          AI Chatbot for Children’s Mental Health
+        </div>
+
+        <h1 class="hero__title">
+          A safe place to
+          <span class="word word--purple">talk</span>
+          and
+          <span class="word word--yellow">grow</span>
+          for kids
+        </h1>
+
+        <p class="hero__desc">
+          MindBuddy helps children express feelings through guided AI conversations,
+          while parents and therapists monitor mood trends and risk alerts in a supporter dashboard.
+        </p>
+
+        <div class="hero__cta">
+          <a class="btnpill btnpill--big" href="register.html">Get started <span aria-hidden="true">↗</span></a>
+          <a class="btnghost" href="login.html">I already have an account</a>
+        </div>
+
+        <div class="chips">
+          <span class="chip">#mood</span>
+          <span class="chip chip--yellow">#enjoy</span>
+          <span class="chip chip--purple">#happy</span>
+          <span class="chip">#support</span>
+        </div>
+      </div>
+
+      <div class="hero__right">
+        <div class="mock">
+          <div class="mock__top">
+            <div class="mock__dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="mock__tag">Supporter Panel</div>
+          </div>
+
+          <div class="mock__grid">
+            <div class="mini mini--wide">
+              <div class="mini__kpi">
+                <div class="mini__label">Avg Mood</div>
+                <div class="mini__value">Stable</div>
+              </div>
+              <div class="spark" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="mini">
+              <div class="mini__label">Alerts</div>
+              <div class="mini__value">2</div>
+              <div class="mini__pill mini__pill--warn">Medium</div>
+            </div>
+
+            <div class="mini">
+              <div class="mini__label">Active Children</div>
+              <div class="mini__value">4</div>
+              <div class="mini__pill">Today</div>
+            </div>
+
+            <div class="mini mini--tall">
+              <div class="mini__label">Recent Notes</div>
+              <ul class="mini__list">
+                <li>Breathing exercise helped</li>
+                <li>School stress mentioned</li>
+                <li>Follow-up next week</li>
+              </ul>
+            </div>
+
+            <div class="mini mini--tall">
+              <div class="mini__label">Conversation Snippet</div>
+              <div class="bubble">
+                “I felt nervous in class…”
+              </div>
+              <div class="bubble bubble--bot">
+                “Want to try a quick breathing exercise?”
+              </div>
+            </div>
+          </div>
+
+            <div class="float float--1">
+                <img class="ico" src="assets/images/icons/happy.png" alt="Happy" />
+            </div>
+            <div class="float float--2">
+                <img class="ico" src="assets/images/icons/star.png" alt="Sparkle" />
+            </div>
+            <div class="float float--3">
+                <img class="ico" src="assets/images/icons/like.png" alt="Care" />
+            </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE CARDS -->
+    <section id="features" class="section">
+      <div class="section__head">
+        <h2 class="section__title">Our <span class="word word--purple">interactive</span> features</h2>
+        <p class="section__desc">
+          Simple, system-style tools for monitoring wellbeing — designed for an academic prototype.
+        </p>
+      </div>
+
+      <div class="cards">
+        <article class="cardx cardx--soft">
+          <div class="cardx__icon">
+            <img class="ico" src="assets/images/icons/pie-chart.png" alt="Charts" />
+          </div>
+          <h3 class="cardx__title">Mood Trend Charts</h3>
+          <p class="cardx__text">See weekly mood movement and emotion distribution in clear visuals.</p>
+          <a class="cardx__link" href="dashboard.html">View dashboard ↗</a>
+        </article>
+
+        <article class="cardx cardx--purple">
+          <div class="cardx__icon">
+            <img class="ico" src="assets/images/icons/folder.png" alt="Records" />
+          </div>
+          <h3 class="cardx__title">Records & Notes</h3>
+          <p class="cardx__text">Add session summaries, observations, and supporter notes for each child.</p>
+          <a class="cardx__link" href="children.html">Open children list ↗</a>
+        </article>
+
+        <article class="cardx cardx--yellow">
+          <div class="cardx__icon">
+            <img class="ico" src="assets/images/icons/warning.png" alt="Alerts" />
+          </div>
+          <h3 class="cardx__title">Risk Alerts</h3>
+          <p class="cardx__text">Flags keywords like self-harm and highlights severity for review.</p>
+          <a class="cardx__link" href="alerts.html">View alerts ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL STRIP -->
+    <section class="strip">
+      <div class="strip__inner">
+        <div class="strip__quote">
+          “We aim to help children discover safe emotional expression and support early intervention.”
+        </div>
+        <div class="avatars">
+          <div class="avatar" title="Therapist"></div>
+          <div class="avatar avatar--2" title="Parent"></div>
+          <div class="avatar avatar--3" title="Counsellor"></div>
+          <div class="avatar avatar--4" title="Supporter"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog" class="section">
+      <div class="section__head">
+        <h2 class="section__title">Read our <span class="word word--purple">blog</span></h2>
+        <p class="section__desc">Prototype content cards (you can replace later with real articles).</p>
+      </div>
+
+      <div class="blog">
+        <article class="blogcard">
+          <div class="blogcard__img blogcard__img--1"></div>
+          <div class="blogcard__body">
+            <h3 class="blogcard__title">Coping skills kids can try at home</h3>
+            <p class="blogcard__text">Short breathing and grounding exercises for anxious moments.</p>
+            <a class="blogcard__link" href="#contact">Read more ↗</a>
+          </div>
+        </article>
+
+        <article class="blogcard">
+          <div class="blogcard__img blogcard__img--2"></div>
+          <div class="blogcard__body">
+            <h3 class="blogcard__title">How mood tracking supports early intervention</h3>
+            <p class="blogcard__text">Why trend charts matter more than a single “bad day”.</p>
+            <a class="blogcard__link" href="#features">Read more ↗</a>
+          </div>
+        </article>
+
+        <article class="blogcard">
+          <div class="blogcard__img blogcard__img--3"></div>
+          <div class="blogcard__body">
+            <h3 class="blogcard__title">When to escalate risk alerts</h3>
+            <p class="blogcard__text">A simple guide for supporters to take appropriate action.</p>
+            <a class="blogcard__link" href="alerts.html">Read more ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section section--contact">
+      <div class="contact">
+        <div class="contact__left">
+          <h2 class="section__title">Contact us</h2>
+          
+          <ul class="contact__list">
+            <li><strong>Email:</strong> mindbuddy@email.com</li>
+            <li><strong>Address:</strong>  IVE (Tsing Yi) </li>
+          </ul>
+        </div>
+
+        <form class="contact__form" onsubmit="return false;">
+          <div class="frow">
+            <label class="flabel">Name</label>
+            <input class="finput" type="text" placeholder="Your name" />
+          </div>
+          <div class="frow">
+            <label class="flabel">Email</label>
+            <input class="finput" type="email" placeholder="you@email.com" />
+          </div>
+          <div class="frow">
+            <label class="flabel">Message</label>
+            <textarea class="finput" rows="4" placeholder="Your message..."></textarea>
+          </div>
+          <button class="btnpill" type="button">Send message ↗</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>© 2026 MindBuddy. All rights reserved.</div>
+      <div class="footer__links">
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/js/landing.js"></script>
+</body>
+</html>

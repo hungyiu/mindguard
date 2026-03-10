@@ -1,0 +1,20 @@
+# Prevent direct access to audio files
+# Only allow access through PHP scripts
+
+# Deny all direct access
+<FilesMatch "\.(wav|mp3|ogg|flac)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Allow PHP scripts to access files
+<FilesMatch "\.php$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
+
+# Disable directory listing
+Options -Indexes
+
+# Custom error page
+ErrorDocument 403 "Access Denied"

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversations</title>
+
+  <link rel="stylesheet" href="assets/css/common.css" />
+  <link rel="stylesheet" href="assets/css/table.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <img src="assets/images/icons/logo.png" alt="Logo" class="sidebar__logo" />
+        <span class="sidebar__title">Supporter Panel</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a class="navlink" href="dashboard.html">Dashboard</a>
+        <a class="navlink" href="children.html">Children</a>
+        <a class="navlink" href="conversations.html">Conversations</a>
+        <a class="navlink" href="alerts.html">Alerts</a>
+        <a class="navlink" href="appointments.html">Appointments</a>
+        <a class="navlink" href="calendar.html">Calendar</a>
+        <a class="navlink" href="support-chat.html">Inbox</a>
+        <a class="navlink" href="notes.html">Notes</a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <a class="userchip" href="account.html" aria-label="Account Settings">
+            <img src="assets/images/icons/user.png" class="userchip__avatar" />
+            <div class="userchip__meta">
+            <div class="userchip__name">Supporter</div>
+            <div class="userchip__role">Therapist</div>
+            </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="iconbtn" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+        <h1 class="topbar__title">Conversations</h1>
+
+        <div class="topbar__right">
+          <span class="pill" id="convPill">—</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="card">
+          <div class="conv-layout">
+            <!-- Left: child list -->
+            <div class="conv-left">
+              <div class="conv-left__header">
+                <div class="field">
+                  <label class="field__label" for="childSearch">Search Child</label>
+                  <input class="field__input" id="childSearch" type="text" placeholder="Name or ID..." />
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="childSelect">Select Child</label>
+                  <select class="field__input" id="childSelect"></select>
+                </div>
+              </div>
+
+              <div class="conv-childlist" id="childList" aria-label="Child list">
+                <!-- JS injects child items -->
+              </div>
+            </div>
+
+            <!-- Right: conversation -->
+            <div class="conv-right">
+              <div class="conv-right__header">
+                <div>
+                  <div class="conv-title" id="convTitle">—</div>
+                  <div class="muted" style="font-size:12px;" id="convSubtitle">—</div>
+                </div>
+
+                <div class="conv-actions">
+                  <div class="field" style="min-width:240px;">
+                    <label class="field__label" for="msgSearch">Search Messages</label>
+                    <input class="field__input" id="msgSearch" type="text" placeholder="keyword..." />
+                  </div>
+
+                  <button class="linkbtn" id="openProfileBtn" type="button">Open Profile</button>
+                </div>
+              </div>
+
+              <div class="conv-thread" id="convThread" aria-label="Conversation thread">
+                <!-- JS injects messages -->
+              </div>
+
+              <div class="muted" style="font-size:12px; margin-top:10px;">
+                This page is read-only (static demo). In a full system, messages would be pulled from the chat database.
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/sidebar.js"></script>
+  <script src="assets/js/conversations.js"></script>
+</body>
+</html>

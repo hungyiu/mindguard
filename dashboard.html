@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supporter Dashboard</title>
+
+  <link rel="stylesheet" href="assets/css/common.css" />
+  <link rel="stylesheet" href="assets/css/table.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <img src="assets/images/icons/logo.png" alt="Logo" class="sidebar__logo" />
+        <span class="sidebar__title">Supporter Panel</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a class="navlink" href="dashboard.html">Dashboard</a>
+        <a class="navlink" href="children.html">Children</a>
+        <a class="navlink" href="conversations.html">Conversations</a>
+        <a class="navlink" href="alerts.html">Alerts</a>
+        <a class="navlink" href="appointments.html">Appointments</a>
+        <a class="navlink" href="calendar.html">Calendar</a>
+        <a class="navlink" href="support-chat.html">Inbox</a>
+        <a class="navlink" href="notes.html">Notes</a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <a class="userchip" href="account.html" aria-label="Account Settings">
+            <img src="assets/images/icons/user.png" class="userchip__avatar" />
+            <div class="userchip__meta">
+            <div class="userchip__name">Supporter</div>
+            <div class="userchip__role">Therapist</div>
+            </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="iconbtn" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+        <h1 class="topbar__title">Dashboard</h1>
+
+        <div class="topbar__right dash-topright">
+          <div class="dash-search">
+            <input id="dashSearch" type="search" placeholder="Search child, alerts, appointments..." aria-label="Search" />
+          </div>
+          <span class="pill" id="dashEnvPill">UI • Data Integration Pending</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- KPI cards -->
+        <section class="dash-kpis">
+          <div class="card kpi">
+            <div class="kpi__top">
+              <div class="kpi__icon">
+                <img src="assets/images/icons/folder.png" alt="" />
+              </div>
+              <div class="kpi__meta">
+                <div class="kpi__label">Active Children</div>
+                <div class="kpi__value" id="kpiActiveChildren">—</div>
+              </div>
+            </div>
+            <div class="kpi__hint muted" id="kpiActiveHint">—</div>
+          </div>
+
+          <div class="card kpi">
+            <div class="kpi__top">
+              <div class="kpi__icon">
+                <img src="assets/images/icons/warning.png" alt="" />
+              </div>
+              <div class="kpi__meta">
+                <div class="kpi__label">Alerts Today</div>
+                <div class="kpi__value" id="kpiAlertsToday">—</div>
+              </div>
+            </div>
+            <div class="kpi__hint muted" id="kpiAlertsHint">—</div>
+          </div>
+
+          <div class="card kpi">
+            <div class="kpi__top">
+              <div class="kpi__icon">
+                <img src="assets/images/icons/happy.png" alt="" />
+              </div>
+              <div class="kpi__meta">
+                <div class="kpi__label">Avg Mood</div>
+                <div class="kpi__value" id="kpiAvgMood">—</div>
+              </div>
+            </div>
+            <div class="kpi__hint muted" id="kpiMoodHint">—</div>
+          </div>
+
+          <div class="card kpi">
+            <div class="kpi__top">
+              <div class="kpi__icon">
+                <img src="assets/images/icons/pie-chart.png" alt="" />
+              </div>
+              <div class="kpi__meta">
+                <div class="kpi__label">Upcoming Appointments</div>
+                <div class="kpi__value" id="kpiUpcoming">—</div>
+              </div>
+            </div>
+            <div class="kpi__hint muted" id="kpiUpcomingHint">—</div>
+          </div>
+        </section>
+
+        <!-- Overview row: chart + mini calendar -->
+        <section class="dash-overview">
+          <div class="card dash-panel">
+            <div class="card__header">
+              <h2 class="card__title">Patient Overview</h2>
+              <span class="card__hint">summary trend (placeholder)</span>
+            </div>
+            <div class="chartbox dash-chart" id="moodTrendChart"></div>
+            <div class="dash-panel__foot muted">
+              This panel will reflect aggregated mood trends once backend + AI pipeline is connected.
+            </div>
+          </div>
+
+          <div class="card dash-panel">
+            <div class="card__header">
+              <h2 class="card__title">Calendar</h2>
+              <div class="dash-cal-nav">
+                <button class="iconbtn" id="calPrevBtn" aria-label="Previous month">‹</button>
+                <span class="pill" id="calMonthLabel">—</span>
+                <button class="iconbtn" id="calNextBtn" aria-label="Next month">›</button>
+              </div>
+            </div>
+
+            <div class="mini-cal" id="miniCal"></div>
+
+            <div class="dash-cal-legend muted">
+              <span class="dot dot--appt"></span> Appointment
+              <span class="dot dot--online"></span> Online
+            </div>
+          </div>
+        </section>
+
+        <!-- Tables: Alerts + Appointments -->
+        <section class="dash-tables">
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Recent Alerts</h2>
+              <span class="card__hint">risk keywords</span>
+            </div>
+
+            <div class="tablewrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Child</th>
+                    <th>Keyword</th>
+                    <th>Severity</th>
+                  </tr>
+                </thead>
+                <tbody id="recentAlertsTbody"></tbody>
+              </table>
+              <div class="empty" id="alertsEmpty" hidden>No alerts available.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Upcoming Appointments</h2>
+              <span class="card__hint">next 5 sessions</span>
+            </div>
+
+            <div class="tablewrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Child</th>
+                    <th>Mode</th>
+                  </tr>
+                </thead>
+                <tbody id="upcomingApptsTbody"></tbody>
+              </table>
+              <div class="empty" id="apptsEmpty" hidden>No upcoming appointments.</div>
+            </div>
+
+            <div class="dash-linkrow">
+              <a class="linkbtn" href="appointments.html">View all appointments</a>
+              <a class="linkbtn" href="calendar.html">Open calendar</a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/sidebar.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

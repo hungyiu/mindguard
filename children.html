@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Children</title>
+
+  <link rel="stylesheet" href="assets/css/common.css" />
+  <link rel="stylesheet" href="assets/css/table.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <img src="assets/images/icons/logo.png" alt="Logo" class="sidebar__logo" />
+        <span class="sidebar__title">Supporter Panel</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a class="navlink" href="dashboard.html">Dashboard</a>
+        <a class="navlink" href="children.html">Children</a>
+        <a class="navlink" href="conversations.html">Conversations</a>
+        <a class="navlink" href="alerts.html">Alerts</a>
+        <a class="navlink" href="appointments.html">Appointments</a>
+        <a class="navlink" href="calendar.html">Calendar</a>
+        <a class="navlink" href="support-chat.html">Inbox</a>
+        <a class="navlink" href="notes.html">Notes</a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <a class="userchip" href="account.html" aria-label="Account Settings">
+            <img src="assets/images/icons/user.png" class="userchip__avatar" />
+            <div class="userchip__meta">
+            <div class="userchip__name">Supporter</div>
+            <div class="userchip__role">Therapist</div>
+            </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="iconbtn" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+        <h1 class="topbar__title">Children</h1>
+
+        <div class="topbar__right">
+          <span class="pill" id="childCountPill">— children</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Controls -->
+        <section class="card">
+          <div class="children-controls">
+            <div class="field">
+              <label class="field__label" for="searchInput">Search</label>
+              <input class="field__input" id="searchInput" type="text" placeholder="Search by name or ID..." />
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="riskFilter">Risk Level</label>
+              <select class="field__input" id="riskFilter">
+                <option value="all">All</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="moodFilter">Mood Status</label>
+              <select class="field__input" id="moodFilter">
+                <option value="all">All</option>
+                <option value="stable">Stable</option>
+                <option value="anxious">Anxious</option>
+                <option value="sad">Sad</option>
+                <option value="angry">Angry</option>
+              </select>
+            </div>
+
+            <button class="btn" id="resetBtn" type="button">Reset</button>
+          </div>
+        </section>
+
+        <!-- Card list -->
+        <section>
+          <div class="children-grid" id="childrenGrid">
+            <!-- JS injects child cards -->
+          </div>
+
+          <div class="empty" id="emptyState" hidden>
+            No children matched your filters.
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+    <script src="assets/js/sidebar.js"></script>
+  <script src="assets/js/children.js"></script>
+</body>
+</html>

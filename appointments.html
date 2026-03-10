@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointments</title>
+
+  <link rel="stylesheet" href="assets/css/common.css" />
+  <link rel="stylesheet" href="assets/css/table.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <img src="assets/images/icons/logo.png" alt="Logo" class="sidebar__logo" />
+        <span class="sidebar__title">Supporter Panel</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a class="navlink" href="dashboard.html">Dashboard</a>
+        <a class="navlink" href="children.html">Children</a>
+        <a class="navlink" href="conversations.html">Conversations</a>
+        <a class="navlink" href="alerts.html">Alerts</a>
+        <a class="navlink" href="appointments.html">Appointments</a>
+        <a class="navlink" href="calendar.html">Calendar</a>
+        <a class="navlink" href="support-chat.html">Inbox</a>
+        <a class="navlink" href="notes.html">Notes</a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <a class="userchip" href="account.html" aria-label="Account Settings">
+            <img src="assets/images/icons/user.png" class="userchip__avatar" />
+            <div class="userchip__meta">
+            <div class="userchip__name">Supporter</div>
+            <div class="userchip__role">Therapist</div>
+            </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="iconbtn" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+        <h1 class="topbar__title">Appointments</h1>
+        <div class="topbar__right">
+          <span class="pill" id="apptPill">— scheduled</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="grid grid--2">
+          <!-- Create appointment -->
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Make New Appointment</h2>
+              <span class="card__hint">static demo (localStorage)</span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="apptSearch">Search Child (Name or ID)</label>
+              <input class="field__input" id="apptSearch" type="text" placeholder="e.g., Ryan / CH003" />
+            </div>
+
+            <div class="field" style="margin-top:10px;">
+              <label class="field__label" for="childPick">Select Child</label>
+              <select class="field__input" id="childPick"></select>
+            </div>
+
+            <div class="selectedbox" id="selectedChildBox" style="margin-top:12px;">
+              <!-- JS fills -->
+            </div>
+
+            <div class="grid grid--2" style="margin-top:12px;">
+              <div class="field">
+                <label class="field__label" for="apptDate">Date</label>
+                <input class="field__input" id="apptDate" type="date" />
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="apptDuration">Duration (mins)</label>
+                <select class="field__input" id="apptDuration">
+                  <option value="30">30</option>
+                  <option value="60">60</option>
+                  <option value="90">90</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:10px;">
+              <label class="field__label">Time Slot</label>
+              <div class="timeslots" id="timeSlots"></div>
+              <div class="smallmuted">Slots are generated in 30-minute steps (09:30–17:30).</div>
+            </div>
+
+            <div class="field" style="margin-top:10px;">
+              <label class="field__label">Mode</label>
+              <div class="seg">
+                <button class="seg__btn is-active" id="modeOffline" type="button">Offline</button>
+                <button class="seg__btn" id="modeOnline" type="button">Online</button>
+              </div>
+              <div class="smallmuted">Online appointments generate a meeting code.</div>
+            </div>
+
+            <div class="note-actions">
+              <button class="btn" id="createApptBtn" type="button">Create Appointment</button>
+              <button class="btn btn--ghost" id="clearApptBtn" type="button">Clear</button>
+            </div>
+
+            <div class="messagebox" id="apptMessage" hidden></div>
+          </div>
+
+          <!-- Upcoming appointments list -->
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Upcoming Appointments</h2>
+              <span class="card__hint">click row to open child profile</span>
+            </div>
+
+            <div class="tablewrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Child</th>
+                    <th>Duration</th>
+                    <th>Mode</th>
+                    <th>Meeting</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="apptTbody"></tbody>
+              </table>
+            </div>
+
+            <div class="empty" id="apptEmpty" hidden>No appointments yet.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Appointment Details Modal -->
+<div class="modal" id="apptDetailModal" hidden>
+  <div class="modal__panel">
+    <div class="modal__head">
+      <div>
+        <div class="modal__title" id="detailTitle">Appointment</div>
+        <div class="muted" style="font-size:12px;" id="detailSub">—</div>
+      </div>
+      <button class="iconbtn" id="closeDetailModalBtn" aria-label="Close">✕</button>
+    </div>
+
+    <div class="modal__body">
+
+      <!-- Summary -->
+      <div class="kv">
+        <div class="kv__row"><span class="kv__k">Duration</span><span class="kv__v" id="detailDuration">—</span></div>
+        <div class="kv__row"><span class="kv__k">Mode</span><span class="kv__v" id="detailMode">—</span></div>
+        <div class="kv__row"><span class="kv__k">Status</span><span class="kv__v" id="detailStatus">—</span></div>
+      </div>
+
+      <!-- ONLINE PANEL -->
+      <div id="onlinePanel" hidden style="margin-top:16px;">
+        <h3 class="card__title">Online Session Details</h3>
+
+        <div class="kv">
+          <div class="kv__row">
+            <span class="kv__k">Meeting Code</span>
+            <span class="kv__v"><span class="kw" id="detailMeetingCode">—</span></span>
+          </div>
+          <div class="kv__row">
+            <span class="kv__k">Meeting Link</span>
+            <span class="kv__v" id="detailMeetingLink">—</span>
+          </div>
+        </div>
+
+        <div class="note-actions" style="margin-top:10px;">
+          <button class="btn btn--ghost" id="copyMeetingLinkBtn" type="button">Copy Link</button>
+          <button class="btn btn--ghost" id="copyMeetingCodeBtn" type="button">Copy Code</button>
+          <button class="btn" id="joinMeetingBtn" type="button">Join Session (Demo)</button>
+        </div>
+
+        <div class="smallmuted" style="margin-top:8px;">
+          Invitation sending will be enabled when backend is connected.
+        </div>
+      </div>
+
+      <!-- OFFLINE PANEL -->
+      <div id="offlinePanel" hidden style="margin-top:16px;">
+        <h3 class="card__title">Offline Session Location (Optional)</h3>
+
+        <div class="field">
+          <label class="field__label" for="locationType">Location Type</label>
+          <select class="field__input" id="locationType">
+            <option value="">—</option>
+            <option value="clinic">Clinic</option>
+            <option value="school">School</option>
+            <option value="home">Home</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="field" id="locationNoteRow" hidden style="margin-top:10px;">
+          <label class="field__label" for="locationNote">Location Note (Optional)</label>
+          <input
+            class="field__input"
+            id="locationNote"
+            type="text"
+            placeholder="e.g. community centre, relative’s home"
+          />
+        </div>
+
+        <div class="note-actions" style="margin-top:10px;">
+          <button class="btn" id="saveLocationBtn" type="button">Save Location</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="modal__actions">
+      <button class="btn btn--ghost" id="openChildFromDetailBtn" type="button">Open Child Profile</button>
+      <button class="btn" id="markCompletedBtn" type="button">Mark Completed</button>
+      <button class="btn btn--ghost" id="cancelApptBtn" type="button">Cancel Appointment</button>
+    </div>
+  </div>
+</div>
+
+  <script src="assets/js/sidebar.js"></script>
+  <script src="assets/js/appointments.js"></script>
+</body>
+</html>

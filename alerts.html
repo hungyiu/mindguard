@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alerts</title>
+
+  <link rel="stylesheet" href="assets/css/common.css" />
+  <link rel="stylesheet" href="assets/css/table.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <img src="assets/images/icons/logo.png" alt="Logo" class="sidebar__logo" />
+        <span class="sidebar__title">Supporter Panel</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a class="navlink" href="dashboard.html">Dashboard</a>
+        <a class="navlink" href="children.html">Children</a>
+        <a class="navlink" href="conversations.html">Conversations</a>
+        <a class="navlink" href="alerts.html">Alerts</a>
+        <a class="navlink" href="appointments.html">Appointments</a>
+        <a class="navlink" href="calendar.html">Calendar</a>
+        <a class="navlink" href="support-chat.html">Inbox</a>
+        <a class="navlink" href="notes.html">Notes</a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <a class="userchip" href="account.html" aria-label="Account Settings">
+            <img src="assets/images/icons/user.png" class="userchip__avatar" />
+            <div class="userchip__meta">
+            <div class="userchip__name">Supporter</div>
+            <div class="userchip__role">Therapist</div>
+            </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="iconbtn" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+        <h1 class="topbar__title">Alerts</h1>
+
+        <div class="topbar__right">
+          <span class="pill" id="alertsCountPill">— alerts</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Filters -->
+        <section class="card">
+          <div class="children-controls">
+            <div class="field">
+              <label class="field__label" for="alertSearch">Search</label>
+              <input class="field__input" id="alertSearch" type="text" placeholder="Search by child name, ID, keyword..." />
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="severityFilter">Severity</label>
+              <select class="field__input" id="severityFilter">
+                <option value="all">All</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="timeFilter">Time</label>
+              <select class="field__input" id="timeFilter">
+                <option value="all">All</option>
+                <option value="today">Today</option>
+                <option value="yesterday">Yesterday</option>
+                <option value="week">Last 7 days</option>
+              </select>
+            </div>
+
+            <button class="btn" id="resetAlertsBtn" type="button">Reset</button>
+          </div>
+        </section>
+
+        <!-- Alerts table -->
+        <section class="card">
+          <div class="card__header">
+            <h2 class="card__title">Risk Keyword Alerts</h2>
+            <span class="card__hint">static frontend demo</span>
+          </div>
+
+          <div class="tablewrap">
+            <table class="table" aria-label="Alerts table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Child</th>
+                  <th>Keyword</th>
+                  <th>Context</th>
+                  <th>Severity</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="alertsTbody">
+                <!-- JS injects rows -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="empty" id="alertsEmpty" hidden>
+            No alerts matched your filters.
+          </div>
+        </section>
+
+        <!-- Quick guidance card (nice for academic report/demo) -->
+        <section class="card">
+          <div class="card__header">
+            <h2 class="card__title">How to Use</h2>
+            <span class="card__hint">supporter workflow</span>
+          </div>
+          <ol style="margin:0; padding-left:18px;">
+            <li>Scan <strong>High</strong> severity alerts first.</li>
+            <li>Open the child profile to review recent conversations and trends.</li>
+            <li>Record observations in Notes (for demo, stored locally).</li>
+          </ol>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/sidebar.js"></script>
+  <script src="assets/js/alerts.js"></script>
+</body>
+</html>

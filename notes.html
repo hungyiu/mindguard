@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes</title>
+
+  <link rel="stylesheet" href="assets/css/common.css" />
+  <link rel="stylesheet" href="assets/css/table.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <img src="assets/images/icons/logo.png" alt="Logo" class="sidebar__logo" />
+        <span class="sidebar__title">Supporter Panel</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a class="navlink" href="dashboard.html">Dashboard</a>
+        <a class="navlink" href="children.html">Children</a>
+        <a class="navlink" href="conversations.html">Conversations</a>
+        <a class="navlink" href="alerts.html">Alerts</a>
+        <a class="navlink" href="appointments.html">Appointments</a>
+        <a class="navlink" href="calendar.html">Calendar</a>
+        <a class="navlink" href="support-chat.html">Inbox</a>
+        <a class="navlink" href="notes.html">Notes</a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <a class="userchip" href="account.html" aria-label="Account Settings">
+            <img src="assets/images/icons/user.png" class="userchip__avatar" />
+            <div class="userchip__meta">
+            <div class="userchip__name">Supporter</div>
+            <div class="userchip__role">Therapist</div>
+            </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="iconbtn" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+        <h1 class="topbar__title">Notes</h1>
+
+        <div class="topbar__right">
+          <span class="pill" id="notesPill">— notes</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="grid grid--2">
+          <!-- Write note -->
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Write a Note</h2>
+              <span class="card__hint">saved in localStorage</span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="noteChild">Child</label>
+              <select class="field__input" id="noteChild"></select>
+            </div>
+
+            <div class="field" style="margin-top:10px;">
+              <label class="field__label" for="noteCategory">Category</label>
+              <select class="field__input" id="noteCategory">
+                <option value="observation">Observation</option>
+                <option value="action">Action Plan</option>
+                <option value="followup">Follow-up</option>
+              </select>
+            </div>
+
+            <div class="field" style="margin-top:10px;">
+              <label class="field__label" for="noteTextArea">Note</label>
+              <textarea class="field__input" id="noteTextArea" rows="7"
+                placeholder="Write an observation, concern, or plan..."></textarea>
+            </div>
+
+            <div class="note-actions">
+              <button class="btn" id="saveNote" type="button">Save</button>
+              <button class="btn btn--ghost" id="clearNote" type="button">Clear</button>
+            </div>
+
+            <div class="muted" style="font-size:12px; margin-top:10px;">
+              Tip: Notes you create in <strong>child-detail.html</strong> will also appear here.
+            </div>
+          </div>
+
+          <!-- Filters -->
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Filter Notes</h2>
+              <span class="card__hint">search + filter</span>
+            </div>
+
+            <div class="children-controls" style="grid-template-columns: 1.2fr 1fr auto;">
+              <div class="field">
+                <label class="field__label" for="searchNotes">Search</label>
+                <input class="field__input" id="searchNotes" type="text" placeholder="Search note text..." />
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="filterChild">Child</label>
+                <select class="field__input" id="filterChild">
+                  <option value="all">All</option>
+                </select>
+              </div>
+
+              <button class="btn" id="resetNotes" type="button">Reset</button>
+            </div>
+
+            <div class="field" style="margin-top:10px;">
+              <label class="field__label" for="filterCategory">Category</label>
+              <select class="field__input" id="filterCategory">
+                <option value="all">All</option>
+                <option value="observation">Observation</option>
+                <option value="action">Action Plan</option>
+                <option value="followup">Follow-up</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Notes list -->
+        <section class="card">
+          <div class="card__header">
+            <h2 class="card__title">Saved Notes</h2>
+            <span class="card__hint">click a note to open the child profile</span>
+          </div>
+
+          <div class="notes-list" id="notesList"></div>
+
+          <div class="empty" id="notesEmpty" hidden>
+            No notes found.
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/sidebar.js"></script>
+  <script src="assets/js/notes.js"></script>
+</body>
+</html>

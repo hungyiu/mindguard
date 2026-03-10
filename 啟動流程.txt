@@ -1,0 +1,7 @@
+1.mindguard0.2或者其他版本解壓要裏面文件mindguard去xampp/htdocs
+
+2.xampp/php揾一個叫php.ini的文件打開然後search extension=pdo_pgsql，pdo_pgsql前面會有個；號，del咗佢然後save。
+
+3.打開xampp 找到Apache 按start，然後就可以去run 個app，
+帳號：HB-2025-0002
+密碼：654321

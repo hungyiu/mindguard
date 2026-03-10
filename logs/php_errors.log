@@ -1,0 +1,3 @@
+[25-Jan-2026 15:30:21 Europe/Berlin] PHP Fatal error:  Cannot redeclare getBearerToken() (previously declared in C:\xampp\htdocs\mindguard\api\audio\upload_sound.php:204) in C:\xampp\htdocs\mindguard\includes\auth_helper.php on line 20
+[25-Jan-2026 15:30:21 Europe/Berlin] PHP Stack trace:
+[25-Jan-2026 15:30:21 Europe/Berlin] PHP   1. {main}() C:\xampp\htdocs\mindguard\api\audio\upload_sound.php:0

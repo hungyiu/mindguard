@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account Settings</title>
+
+  <link rel="stylesheet" href="assets/css/common.css" />
+  <link rel="stylesheet" href="assets/css/account.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <img src="assets/images/icons/logo.png" alt="Logo" class="sidebar__logo" />
+        <span class="sidebar__title">Supporter Panel</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a class="navlink" href="dashboard.html">Dashboard</a>
+        <a class="navlink" href="children.html">Children</a>
+        <a class="navlink" href="conversations.html">Conversations</a>
+        <a class="navlink" href="alerts.html">Alerts</a>
+        <a class="navlink" href="appointments.html">Appointments</a>
+        <a class="navlink" href="calendar.html">Calendar</a>
+        <a class="navlink" href="support-chat.html">Support Chat</a>
+        <a class="navlink" href="notes.html">Notes</a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <a class="userchip" href="account.html" aria-label="Account Settings">
+            <img src="assets/images/icons/user.png" class="userchip__avatar" />
+            <div class="userchip__meta">
+            <div class="userchip__name">Supporter</div>
+            <div class="userchip__role">Therapist</div>
+            </div>
+        </a>
+      </div>
+
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="iconbtn" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+        <h1 class="topbar__title">Account Settings</h1>
+        <div class="topbar__right">
+          <span class="pill">account</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="acct">
+          <!-- LEFT: keep this menu style (like your screenshot) -->
+          <div class="card acct__menu">
+            <div class="card__header">
+              <h2 class="card__title">Settings</h2>
+              <span class="card__hint">account</span>
+            </div>
+
+            <button class="accttab is-active" data-tab="profile" type="button">My Profile</button>
+            <button class="accttab" data-tab="prefs" type="button">Settings</button>
+            <button class="accttab" data-tab="notif" type="button">Notifications</button>
+
+            <div class="acct__divider"></div>
+
+            <button class="accttab accttab--danger" id="logoutBtn" type="button">Log out</button>
+          </div>
+
+          <!-- RIGHT: panels -->
+          <div class="acct__main">
+
+            <!-- PROFILE PANEL -->
+            <div class="card acctpanel" id="panelProfile">
+              <h2 class="profilepage__title">My Profile</h2>
+
+              <!-- Profile header card -->
+              <div class="card profilecard">
+                <div class="profilecard__left">
+                  <img class="profilecard__avatar" id="profAvatar" src="assets/images/icons/user.png" alt="Profile avatar" />
+                  <div class="profilecard__meta">
+                    <div class="profilecard__name" id="profNameText">—</div>
+                    <div class="profilecard__sub muted" id="profRoleText">—</div>
+                    <div class="profilecard__sub muted" id="profLocationText">—</div>
+                  </div>
+                </div>
+
+                <!-- When not editing -->
+                <button class="editpill" id="editPersonalBtn" type="button"><span>Edit</span></button>
+
+                <!-- When editing -->
+                <div class="editactions" id="personalActions" hidden>
+                  <button class="btn btn--ghost" id="cancelPersonalBtn" type="button">Cancel</button>
+                  <button class="btn" id="savePersonalBtn" type="button">Save</button>
+                </div>
+              </div>
+
+              <!-- Personal Information -->
+              <div class="card sectioncard" style="margin-top:16px;">
+                <div class="sectioncard__head">
+                  <div class="sectioncard__title">Personal Information</div>
+
+                  <div class="sectioncard__actions">
+                    <!-- When not editing -->
+                    <button class="editpill" id="editPersonalBtn2" type="button"><span>Edit</span></button>
+
+                    <!-- When editing -->
+                    <div class="editactions" id="personalActions2" hidden>
+                      <button class="btn btn--ghost" id="cancelPersonalBtn2" type="button">Cancel</button>
+                      <button class="btn" id="savePersonalBtn2" type="button">Save</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- View mode -->
+                <div class="infogrid" id="personalView">
+                  <div class="infoitem">
+                    <div class="infoitem__k">Full Name</div>
+                    <div class="infoitem__v" id="vFullName">—</div>
+                  </div>
+
+                  <div class="infoitem">
+                    <div class="infoitem__k">Role</div>
+                    <div class="infoitem__v" id="vRole">—</div>
+                  </div>
+
+                  <div class="infoitem">
+                    <div class="infoitem__k">Email address</div>
+                    <div class="infoitem__v" id="vEmail">—</div>
+                  </div>
+
+                  <div class="infoitem">
+                    <div class="infoitem__k">Phone</div>
+                    <div class="infoitem__v" id="vPhone">—</div>
+                  </div>
+                </div>
+
+                <!-- Edit mode -->
+                <div class="infogrid" id="personalEdit" hidden>
+                  <div class="field">
+                    <label class="field__label" for="eFullName">Full Name</label>
+                    <input class="field__input" id="eFullName" type="text" />
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="eRole">Role</label>
+                    <input class="field__input" id="eRole" type="text" disabled />
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="eEmail">Email address</label>
+                    <input class="field__input" id="eEmail" type="email" />
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="ePhone">Phone</label>
+                    <input class="field__input" id="ePhone" type="tel" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Password -->
+              <div class="card sectioncard" style="margin-top:16px;">
+                <div class="sectioncard__head">
+                  <div>
+                    <div class="sectioncard__title">Password</div>
+                    <div class="muted" style="font-size:12px;">Change your password</div>
+                  </div>
+                </div>
+
+                <div class="infogrid">
+                  <div class="field" style="grid-column: 1 / -1;">
+                    <label class="field__label" for="curPw">Current password</label>
+                    <div class="pwrow">
+                      <input class="field__input" id="curPw" type="password" autocomplete="current-password" />
+                      <button class="pwbtn" id="toggleCurPw" type="button" aria-label="Show password">
+                        <img src="assets/images/icons/view.png" alt="Show password" />
+                      </button>
+                    </div>
+                    <div class="fielderror" id="curPwErr" hidden>Current password is incorrect.</div>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="newPw">New password</label>
+                    <div class="pwrow">
+                      <input class="field__input" id="newPw" type="password" autocomplete="new-password" />
+                      <button class="pwbtn" id="toggleNewPw" type="button" aria-label="Show password">
+                        <img src="assets/images/icons/view.png" alt="Show password" />
+                      </button>
+                    </div>
+                    <div class="fielderror" id="newPwErr" hidden>Password must be at least 6 characters.</div>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="newPw2">Confirm new password</label>
+                    <div class="pwrow">
+                      <input class="field__input" id="newPw2" type="password" autocomplete="new-password" />
+                      <button class="pwbtn" id="toggleNewPw2" type="button" aria-label="Show password">
+                        <img src="assets/images/icons/view.png" alt="Show password" />
+                      </button>
+                    </div>
+                    <div class="fielderror" id="newPw2Err" hidden>Passwords do not match.</div>
+                  </div>
+                </div>
+
+                <div class="sectioncard__foot">
+                  <button class="btn" id="savePwBtn" type="button">Update Password</button>
+                </div>
+
+                <div class="messagebox messagebox--ok" id="pwOk" hidden>Password updated (demo).</div>
+              </div>
+            </div>
+
+            <!-- SETTINGS PANEL (placeholder) -->
+            <div class="card acctpanel" id="panelPrefs" hidden>
+              <div class="card__header">
+                <h2 class="card__title">Settings</h2>
+                <span class="card__hint">coming soon</span>
+              </div>
+              <div class="muted" style="font-size:12px;">
+                Preferences can be added later (theme, language, accessibility).
+              </div>
+            </div>
+
+            <!-- NOTIFICATIONS PANEL (placeholder) -->
+            <div class="card acctpanel" id="panelNotif" hidden>
+              <div class="card__header">
+                <h2 class="card__title">Notifications</h2>
+                <span class="card__hint">coming soon</span>
+              </div>
+              <div class="muted" style="font-size:12px;">
+                Notification controls will be enabled after backend integration.
+              </div>
+            </div>
+
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/sidebar.js"></script>
+  <script src="assets/js/account.js"></script>
+</body>
+</html>

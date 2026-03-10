@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support Chat</title>
+
+  <link rel="stylesheet" href="assets/css/common.css" />
+  <link rel="stylesheet" href="assets/css/table.css" />
+  <link rel="stylesheet" href="assets/css/support-chat.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <img src="assets/images/icons/logo.png" alt="Logo" class="sidebar__logo" />
+        <span class="sidebar__title">Supporter Panel</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a class="navlink" href="dashboard.html">Dashboard</a>
+        <a class="navlink" href="children.html">Children</a>
+        <a class="navlink" href="conversations.html">Conversations</a>
+        <a class="navlink" href="alerts.html">Alerts</a>
+        <a class="navlink" href="appointments.html">Appointments</a>
+        <a class="navlink" href="calendar.html">Calendar</a>
+        <a class="navlink is-active" href="support-chat.html">Inbox</a>
+        <a class="navlink" href="notes.html">Notes</a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <a class="userchip" href="account.html" aria-label="Account Settings">
+            <img src="assets/images/icons/user.png" class="userchip__avatar" />
+            <div class="userchip__meta">
+            <div class="userchip__name">Supporter</div>
+            <div class="userchip__role">Therapist</div>
+            </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="iconbtn" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+        <h1 class="topbar__title">Support Chat</h1>
+
+        <div class="topbar__right">
+          <span class="pill" id="scPill">0 conversations</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="inbox">
+          <!-- LEFT: Conversations -->
+          <div class="card inbox__left">
+            <div class="card__header">
+              <div>
+                <h2 class="card__title">Inbox</h2>
+                <div class="muted" style="font-size:12px;">Parents / Guardians</div>
+              </div>
+
+              <div class="inbox__filter">
+                <button class="chipbtn is-active" data-filter="all" type="button">All</button>
+                <button class="chipbtn" data-filter="unread" type="button">Unread</button>
+              </div>
+            </div>
+
+            <div class="field inbox__search">
+              <label class="field__label" for="threadSearch">Search</label>
+              <input class="field__input" id="threadSearch" type="text"
+                placeholder="Search parent, child name, or ID..." />
+            </div>
+
+            <div class="threadlist" id="threadList"></div>
+            <div class="empty" id="threadEmpty" hidden>No conversations found.</div>
+          </div>
+
+          <!-- CENTER: Chat -->
+          <div class="card inbox__center">
+            <div class="chathead">
+              <div class="chathead__left">
+                <div class="chathead__title" id="chatTitle">Select a conversation</div>
+                <div class="chathead__meta muted" id="chatMeta">—</div>
+              </div>
+
+              <div class="chathead__right">
+                <span class="pill" id="chatCount">0 messages</span>
+              </div>
+            </div>
+
+            <div class="safetybar" id="safetyBar">
+              This chat is for coordination only. If there is immediate danger, contact local emergency services.
+            </div>
+
+            <div class="chatbody" id="chatBody">
+              <div class="empty">No conversation selected.</div>
+            </div>
+
+            <div class="composer">
+              <div class="field" style="margin:0;">
+                <label class="field__label" for="msgInput">Message</label>
+                <textarea class="field__input" id="msgInput" rows="3"
+                  placeholder="Type a message..."></textarea>
+              </div>
+
+              <div class="composer__actions">
+                <div class="muted" style="font-size:12px;" id="composerHint">
+                  Messages are stored locally (prototype). Backend integration will enable real-time sync.
+                </div>
+
+                <div class="composer__btns">
+                  <button class="btn btn--ghost" id="clearBtn" type="button">Clear</button>
+                  <button class="btn" id="sendBtn" type="button">Send</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Context -->
+          <div class="card inbox__right">
+            <div class="card__header">
+              <h2 class="card__title">Context</h2>
+              <div class="muted" style="font-size:12px;">Child & session info</div>
+            </div>
+
+            <div class="kv">
+              <div class="kv__row"><span class="kv__k">Child</span><span class="kv__v" id="ctxChild">—</span></div>
+              <div class="kv__row"><span class="kv__k">Child ID</span><span class="kv__v" id="ctxChildId">—</span></div>
+              <div class="kv__row"><span class="kv__k">Supporter</span><span class="kv__v" id="ctxSupporter">—</span></div>
+              <div class="kv__row"><span class="kv__k">Risk</span><span class="kv__v" id="ctxRisk">—</span></div>
+              <div class="kv__row"><span class="kv__k">Next Appt</span><span class="kv__v" id="ctxNextAppt">—</span></div>
+            </div>
+
+            <div class="inbox__actions">
+              <button class="btn" id="openChildBtn" type="button">Open Child Profile</button>
+              <button class="btn btn--ghost" id="openApptBtn" type="button">View Appointments</button>
+              <button class="btn btn--ghost" id="openNotesBtn" type="button">View Notes</button>
+            </div>
+
+            <div class="muted" style="font-size:12px; margin-top:12px;">
+              Design note: This panel helps therapists stay in the correct child context while chatting.
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/sidebar.js"></script>
+  <script src="assets/js/support-chat.js"></script>
+</body>
+</html>

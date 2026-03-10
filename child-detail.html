@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Child Detail</title>
+
+  <link rel="stylesheet" href="assets/css/common.css" />
+  <link rel="stylesheet" href="assets/css/table.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <img src="assets/images/icons/logo.png" alt="Logo" class="sidebar__logo" />
+        <span class="sidebar__title">Supporter Panel</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a class="navlink" href="dashboard.html">Dashboard</a>
+        <a class="navlink" href="children.html">Children</a>
+        <a class="navlink" href="conversations.html">Conversations</a>
+        <a class="navlink" href="alerts.html">Alerts</a>
+        <a class="navlink" href="appointments.html">Appointments</a>
+        <a class="navlink" href="calendar.html">Calendar</a>
+        <a class="navlink" href="support-chat.html">Inbox</a>
+        <a class="navlink" href="notes.html">Notes</a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <a class="userchip" href="account.html" aria-label="Account Settings">
+            <img src="assets/images/icons/user.png" class="userchip__avatar" />
+            <div class="userchip__meta">
+            <div class="userchip__name">Supporter</div>
+            <div class="userchip__role">Therapist</div>
+            </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="iconbtn" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+        <h1 class="topbar__title">Child Profile</h1>
+
+        <div class="topbar__right">
+          <span class="pill" id="childIdPill">ID: —</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Back + title row -->
+        <section class="card">
+          <div class="detail-head">
+            <a class="backlink" href="children.html">‹ Back to Children</a>
+
+            <div class="detail-title">
+              <div class="detail-name" id="childName">—</div>
+              <div class="detail-meta">
+                <span class="muted" id="childMeta">—</span>
+              </div>
+            </div>
+
+            <div class="detail-badges">
+              <span class="chip" id="moodBadge">Mood: —</span>
+              <span class="chip" id="riskBadge">Risk: —</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tabs -->
+        <section class="card">
+          <div class="tabs" role="tablist" aria-label="Child detail tabs">
+            <button class="tab is-active" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="conversations">Conversations</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="trends">Emotion Trends</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="records">Records</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="notes">Notes</button>
+          </div>
+
+          <!-- Panels -->
+          <div class="tabpanels">
+            <!-- Overview -->
+            <div class="tabpanel" data-panel="overview">
+              <div class="grid grid--2">
+                <div class="card">
+                  <div class="card__header">
+                    <h2 class="card__title">Summary</h2>
+                    <span class="card__hint">static demo</span>
+                  </div>
+                  <div class="kv">
+                    <div class="kv__row"><span class="kv__k">Last check-in</span><span class="kv__v" id="lastCheckIn">—</span></div>
+                    <div class="kv__row"><span class="kv__k">Supporter</span><span class="kv__v">Parent / Therapist</span></div>
+                    <div class="kv__row"><span class="kv__k">Status</span><span class="kv__v" id="statusText">—</span></div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card__header">
+                    <h2 class="card__title">Recent Risk Flags</h2>
+                    <span class="card__hint">keywords</span>
+                  </div>
+                  <ul class="list" id="riskFlagsList"></ul>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card__header">
+                  <h2 class="card__title">Recent Conversation Snippet</h2>
+                  <span class="card__hint">read-only</span>
+                </div>
+                <div class="snippet" id="conversationSnippet">—</div>
+              </div>
+            </div>
+
+            <!-- Conversations -->
+            <div class="tabpanel" data-panel="conversations" hidden>
+              <div class="card">
+                <div class="card__header">
+                  <h2 class="card__title">Conversation History</h2>
+                  <span class="card__hint">latest 10 messages</span>
+                </div>
+
+                <div class="chat" id="chatThread"></div>
+
+                <div class="muted" style="font-size:12px; margin-top:10px;">
+                  Tip: Later you can link to <strong>conversations.html</strong> for full history.
+                </div>
+              </div>
+            </div>
+
+            <!-- Trends -->
+            <div class="tabpanel" data-panel="trends" hidden>
+              <div class="grid grid--2">
+                <div class="card">
+                  <div class="card__header">
+                    <h2 class="card__title">Mood Trend (7 days)</h2>
+                    <span class="card__hint">placeholder chart</span>
+                  </div>
+                  <div class="chartbox" id="detailMoodChart"></div>
+                </div>
+
+                <div class="card">
+                  <div class="card__header">
+                    <h2 class="card__title">Emotion Distribution</h2>
+                    <span class="card__hint">placeholder chart</span>
+                  </div>
+                  <div class="chartbox" id="detailEmotionChart"></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card__header">
+                  <h2 class="card__title">Interpretation (Demo)</h2>
+                  <span class="card__hint">academic-friendly text</span>
+                </div>
+                <p class="muted" style="margin:0;">
+                  These charts are placeholders. In your final system, mood scores and emotion labels would be computed
+                  from the child’s chat sessions and visualized for supporters to monitor changes over time.
+                </p>
+              </div>
+            </div>
+
+            <!-- Record -->
+            <div class="tabpanel" data-panel="records" hidden>
+
+              <div class="card">
+                <div class="card__header">
+                  <h2 class="card__title">Record History</h2>
+                  <span class="card__hint">session summaries & incidents</span>
+                </div>
+
+                
+                <!-- Controls -->
+                <div class="children-controls" style="grid-template-columns: 1.2fr 1fr 1fr auto;">
+                  <div class="field">
+                    <label class="field__label" for="recordSearch">Search</label>
+                    <input
+                      class="field__input"
+                      id="recordSearch"
+                      type="text"
+                      placeholder="Search summary, mood, tags..."
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="recordTypeFilter">Record Type</label>
+                    <select class="field__input" id="recordTypeFilter">
+                      <option value="all">All</option>
+                      <option value="session">Session</option>
+                      <option value="observation">Observation</option>
+                      <option value="incident">Incident</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label class="field__label" for="recordSort">Sort By</label>
+                    <select class="field__input" id="recordSort">
+                      <option value="newest">Newest first</option>
+                      <option value="oldest">Oldest first</option>
+                      <option value="riskHigh">Risk: High → Low</option>
+                      <option value="riskLow">Risk: Low → High</option>
+                    </select>
+                  </div>
+
+                  <button class="btn" id="recordResetBtn" type="button">
+                    Reset
+                  </button>
+                  <button class="btn" id="addRecordBtn" type="button">+ Add Record</button>
+
+                </div>
+
+                <!-- Record list -->
+                <div class="records-list" id="recordsList" style="margin-top:14px;"></div>
+
+                <!-- Empty state -->
+                <div class="empty" id="recordsEmpty" hidden>
+                  No records found for this child.
+                </div>
+
+              </div>
+              
+            </div>
+
+
+            <!-- Notes -->
+            <div class="tabpanel" data-panel="notes" hidden>
+              <div class="grid grid--2">
+                <div class="card">
+                  <div class="card__header">
+                    <h2 class="card__title">Write a Note</h2>
+                    <span class="card__hint">stored in localStorage</span>
+                  </div>
+
+                  <label class="field__label" for="noteText">Note</label>
+                  <textarea class="field__input" id="noteText" rows="6" placeholder="Write an observation or action plan..."></textarea>
+
+                  <div style="display:flex; gap:10px; margin-top:10px;">
+                    <button class="btn" id="saveNoteBtn" type="button">Save Note</button>
+                    <button class="btn btn--ghost" id="clearNoteBtn" type="button">Clear</button>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card__header">
+                    <h2 class="card__title">Saved Notes</h2>
+                    <span class="card__hint">per child</span>
+                  </div>
+                  <ul class="list" id="notesList"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+
+  <script src="assets/js/sidebar.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/child-detail.js"></script>
+</body>
+</html>
